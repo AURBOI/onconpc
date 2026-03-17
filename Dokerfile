@@ -1,0 +1,11 @@
+FROM mambaorg/micromamba:2.5.0@sha256:af06736ba66714dd4b18b63011e4405091561b8777da14da30ba618ef280c0b5
+
+ARG CONDA_ENV=""
+
+COPY --chown=$MAMBA_USER:$MAMBA_USER ${CONDA_ENV} /tmp/env.yaml
+RUN micromamba config set channel_priority strict && \
+    micromamba install --yes --file /tmp/env.yaml && \
+    micromamba clean --all --yes
+
+ARG MAMBA_DOCKERFILE_ACTIVATE=1
+
